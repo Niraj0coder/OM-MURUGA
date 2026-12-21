@@ -12,7 +12,7 @@ const TA = {
   "& Metal Supply": "& உலோக விநியோகம்",
   "Lathe job works and engineering raw materials, EN series steels, stainless, phosphor bronze, gun metal, brass, copper and cast iron, manufactured to your order and machine specifications.":
     "லேத் வேலைகள் மற்றும் பொறியியல் மூலப்பொருட்கள் – EN வகை ஸ்டீல், ஸ்டெயின்லெஸ், பாஸ்பர் பிரான்ஸ், கன் மெட்டல், பித்தளை, தாமிரம் மற்றும் வார்ப்பிரும்பு – உங்கள் ஆர்டர் மற்றும் இயந்திர அளவுகளுக்கு ஏற்ப தயாரித்து வழங்குகிறோம்.",
-  "Request a Quote": "விலைப்புள்ளி கேளுங்கள்", "Our Services": "எங்கள் சேவைகள்",
+  "Request a Quote": "விலைப்புள்ளி கேளுங்கள்", "⬇ Download Catalogue": "⬇ விவரப்பட்டியலை பதிவிறக்குங்கள்", "Download Catalogue": "விவரப்பட்டியலை பதிவிறக்குங்கள்", "Our Services": "எங்கள் சேவைகள்",
   "GST Registered": "GST பதிவு பெற்றது", "Udyam Registered": "உத்யம் பதிவு பெற்றது",
   "Micro Enterprise (MSME)": "குறு நிறுவனம் (MSME)",
   "Prototype → Bulk": "மாதிரி → அதிக அளவு", "Single piece to production runs": "ஒரு பீஸ் முதல் தொடர் உற்பத்தி வரை",

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Om Muruga Enterprises - Product Catalogue</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--bg:#111315;--bg2:#181b1e;--card:#1f2327;--line:#2c3136;--amber:#f2a516;--text:#e9eaec;--muted:#9aa0a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);font-size:11pt;line-height:1.5}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:1.05;color:#fff}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:16mm 16mm 20mm;background:var(--bg)}
+.page:last-child{page-break-after:auto}
+.tag{color:var(--amber);font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:9pt}
+.tag::before{content:"";display:inline-block;width:22px;height:2px;background:var(--amber);vertical-align:middle;margin-right:8px}
+.title{font-size:30pt;margin:6px 0 8px}
+.lead{color:var(--muted);max-width:150mm;margin-bottom:8mm}
+.foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font-size:8.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:3mm}
+.foot b{color:var(--amber)}
+.bar{height:5px;background:var(--amber);position:absolute;left:0;right:0;top:0}
+
+/* cover */
+.cover{padding:0;background:linear-gradient(180deg,rgba(11,12,13,.55),rgba(11,12,13,.97) 72%),url(../website/img/boring.jpg) 70% 30%/cover}
+.cover .in{position:absolute;left:18mm;right:18mm;bottom:22mm}
+.cover img.logo{position:absolute;top:16mm;left:18mm;width:74mm}
+.cover h1{font-size:54pt;margin:6px 0 10px}.cover h1 span{color:var(--amber)}
+.cover p{color:#c3c7cb;font-size:12.5pt;max-width:140mm;margin-bottom:10mm}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12mm}
+.pills span{border:1px solid #555;padding:3px 11px;font-family:'Barlow Condensed';font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:11pt;color:#fff}
+.cover .meta{display:flex;gap:10mm;border-top:2px solid var(--amber);padding-top:5mm;font-size:10pt;color:#c3c7cb}
+.cover .meta b{display:block;color:var(--amber);font-family:'Barlow Condensed';font-size:13pt;letter-spacing:1px;text-transform:uppercase}
+
+/* about */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.photo{height:100mm;border-radius:6px;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;right:0;bottom:8mm;background:var(--amber);color:#111;padding:4mm 6mm;font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;line-height:1}
+.badge b{font-size:22pt;display:block}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:3mm 6mm;margin:6mm 0}
+.checks li{list-style:none;padding-left:16px;position:relative;font-size:10.5pt}
+.checks li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;background:var(--amber)}
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm;margin-top:9mm}
+.why div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--amber);padding:5mm 4mm;border-radius:4px}
+.why h3{font-size:13pt;margin-bottom:3px}.why p{font-size:9pt;color:var(--muted);line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:6mm}
+.steps div{border-left:3px solid var(--amber);padding-left:4mm}.steps b{font-family:'Barlow Condensed';color:var(--amber);font-size:20pt}
+.steps h3{font-size:13pt}.steps p{font-size:9pt;color:var(--muted);line-height:1.4}
+
+/* materials */
+.mats{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.mat{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.mat .img{height:52mm}.mat img{width:100%;height:100%;object-fit:cover}
+.mat .b{padding:5mm}.mat h3{font-size:17pt;margin-bottom:3px;color:var(--amber)}.mat p{font-size:10pt;color:var(--muted);margin-bottom:3mm}
+.g span{display:inline-block;border:1px solid var(--amber);color:var(--amber);font-size:8.5pt;font-weight:600;padding:1px 9px;margin:0 4px 4px 0;border-radius:20px}
+
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.svc>div{padding:5mm 6mm;border:1px solid var(--line);background:var(--card)}
+.svc .n{font-family:'Barlow Condensed';font-size:26pt;color:var(--amber);font-weight:700;line-height:1}
+.svc h3{font-size:15pt;margin:2px 0}.svc p{font-size:10pt;color:var(--muted)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:58mm;gap:4mm;margin-top:8mm}
+.gal figure{position:relative;border-radius:5px;overflow:hidden;grid-column:span 2}
+.gal figure.w{grid-column:span 3}.gal figure.t{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:6mm 3mm 2mm;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:'Barlow Condensed';text-transform:uppercase;letter-spacing:1px;font-weight:600;color:#fff;font-size:11pt}
+
+/* contact */
+.cta{background:var(--amber);color:#111;padding:9mm;margin:6mm 0;display:flex;justify-content:space-between;align-items:center;gap:6mm}
+.cta h2{color:#111;font-size:24pt}.cta b{font-family:'Barlow Condensed';font-size:24pt;white-space:nowrap}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.info div{background:var(--card);border:1px solid var(--line);padding:5mm;border-left:3px solid var(--amber)}
+.info small{display:block;color:var(--amber);font-family:'Barlow Condensed';letter-spacing:2px;text-transform:uppercase;font-size:10pt}
+.info p{font-size:11pt;color:#fff}
+.credit{font-size:7.5pt;color:#6d737a;margin-top:5mm}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="bar"></div>
+  <img class="logo" src="../website/img/favicon.png" alt="">
+  <div class="in">
+    <div class="tag">Product Catalogue · Gummidipoondi</div>
+    <h1>Precision Turned Parts <span>&amp; Metal Supply</span></h1>
+    <p>Lathe job works and engineering raw materials, manufactured to your order, drawing and machine specifications.</p>
+    <div class="pills"><span>EN8</span><span>EN24</span><span>EN19</span><span>Mild Steel</span><span>Stainless</span><span>Phosphor Bronze</span><span>Gun Metal</span><span>Brass</span><span>Copper</span><span>Cast Iron</span></div>
+    <div class="meta">
+      <div><b>Call</b>82485 94227 · 95976 71326</div>
+      <div><b>Email</b>ommurugaeps057@gmail.com</div>
+      <div><b>GSTIN</b>33DXFPA2527B1Z9</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ABOUT -->
+<section class="page">
+  <div class="bar"></div>
+  <div class="tag">About Us</div>
+  <h2 class="title">Accurate, durable &amp; cost-effective machining</h2>
+  <p class="lead">Om Muruga Enterprises, run by proprietor <b style="color:#fff">Ajith M</b>, supplies engineering raw materials and carries out precision lathe job work for industries around Gummidipoondi and across Tamil Nadu.</p>
+  <div class="two">
+    <div class="photo"><img src="../website/img/lathe.jpg" style="object-position:center 25%"><div class="badge"><b>100%</b>Made to order</div></div>
+    <div>
+      <p style="color:var(--muted);margin-bottom:5mm">From single-piece prototypes to bulk production, every part is manufactured according to your order, drawing and machine specifications.</p>
+      <ul class="checks" style="grid-template-columns:1fr">
+        <li>Skilled machinists</li><li>Quality materials &amp; latest tools</li><li>Competitive pricing</li><li>On-time delivery</li><li>Custom solutions</li><li>Work to customer drawings</li>
+      </ul>
+      <div style="border:1px solid var(--line);padding:4mm;font-size:9.5pt;color:var(--muted)"><b style="color:var(--amber)">Registered:</b> GST 33DXFPA2527B1Z9 · Udyam Micro Enterprise (MSME)</div>
+    </div>
+  </div>
+  <div class="tag" style="margin-top:10mm">Why Choose Us</div>
+  <div class="why">
+    <div><h3>High Accuracy</h3><p>Skilled machinists to tight tolerances.</p></div>
+    <div><h3>Quality Material</h3><p>Genuine EN, SS, bronze, brass, copper, cast iron.</p></div>
+    <div><h3>Fair Pricing</h3><p>Transparent rates for small and bulk orders.</p></div>
+    <div><h3>On-Time</h3><p>We respect your production schedule.</p></div>
+    <div><h3>Custom</h3><p>Tailored to your machine specifications.</p></div>
+  </div>
+  <div class="tag" style="margin-top:10mm">How It Works</div>
+  <div class="steps">
+    <div><b>01</b><h3>Send Enquiry</h3><p>Share drawing, material and quantity.</p></div>
+    <div><b>02</b><h3>Get Quote</h3><p>Specs confirmed, price and lead time sent.</p></div>
+    <div><b>03</b><h3>Machining</h3><p>Turned, bored, threaded and finished.</p></div>
+    <div><b>04</b><h3>Delivery</h3><p>Inspected and delivered on time.</p></div>
+  </div>
+  <div class="foot"><span><b>Om Muruga Enterprises</b> · Gummidipoondi</span><span>Page 2</span></div>
+</section>
+
+<!-- 3 MATERIALS -->
+<section class="page">
+  <div class="bar"></div>
+  <div class="tag">What We Supply</div>
+  <h2 class="title">Materials &amp; Grades</h2>
+  <p class="lead">All grades stocked and cut or machined to size. If you do not see your grade, ask, we source it.</p>
+  <div class="mats">
+    <div class="mat"><div class="img"><img src="../website/img/en24.jpg"></div><div class="b"><h3>EN Series Steel</h3><p>High-tensile alloy and carbon steel round bars for shafts, gears, pins and spindles.</p><div class="g"><span>EN8</span><span>EN24</span><span>EN19</span><span>MS</span></div></div></div>
+    <div class="mat"><div class="img"><img src="../website/img/bar-stock.jpg" style="object-position:70% 40%"></div><div class="b"><h3>Stainless Steel</h3><p>All grades of SS bars, rods and machined components, clean and corrosion-resistant.</p><div class="g"><span>All Grade SS</span><span>Rods</span><span>Bars</span></div></div></div>
+    <div class="mat"><div class="img"><img src="../website/img/brass-bushes.webp"></div><div class="b"><h3>Bronze, Brass &amp; Copper</h3><p>Bushes, sleeves, rings and flanged bearings machined from non-ferrous alloys.</p><div class="g"><span>Phosphor Bronze</span><span>Gun Metal</span><span>Brass</span><span>Copper</span></div></div></div>
+    <div class="mat"><div class="img"><img src="../website/img/cast-iron.jpg"></div><div class="b"><h3>Cast Iron</h3><p>Cast iron hollow and solid bars, liners and bushes for machinery and tooling.</p><div class="g"><span>Cast Iron</span><span>Hollow Bar</span><span>Liners</span></div></div></div>
+  </div>
+  <div class="foot"><span><b>Om Muruga Enterprises</b> · 82485 94227</span><span>Page 3</span></div>
+</section>
+
+<!-- 4 SERVICES -->
+<section class="page">
+  <div class="bar"></div>
+  <div class="tag">What We Do</div>
+  <h2 class="title">Precision Lathe Job Works</h2>
+  <p class="lead">Advanced lathe setups, accurate to your tolerances, delivered on time.</p>
+  <div class="svc">
+    <div><div class="n">01</div><h3>Turning &amp; Milling</h3><p>Precise external and internal turning for shafts, rods and components.</p></div>
+    <div><div class="n">02</div><h3>Facing</h3><p>Smooth finishing and flat surface preparation.</p></div>
+    <div><div class="n">03</div><h3>Thread Cutting</h3><p>Metric, imperial and customised threads.</p></div>
+    <div><div class="n">04</div><h3>Grooving &amp; Boring</h3><p>Accurate internal and external profiles.</p></div>
+    <div><div class="n">05</div><h3>Drilling &amp; Reaming</h3><p>Clean, precise holes to the required tolerances.</p></div>
+    <div><div class="n">06</div><h3>Knurling</h3><p>Fine grip finishes on cylindrical parts.</p></div>
+    <div><div class="n">07</div><h3>Custom Job Works</h3><p>Made to your drawings and requirements, one-off or bulk.</p></div>
+    <div><div class="n">08</div><h3>Gears &amp; Bushes</h3><p>Worm shafts, stepped shafts, bronze and gun metal bushes.</p></div>
+  </div>
+  <div class="photo" style="height:62mm;margin-top:8mm"><img src="../website/img/boring.jpg"></div>
+  <div class="foot"><span><b>Om Muruga Enterprises</b> · ommurugaeps057@gmail.com</span><span>Page 4</span></div>
+</section>
+
+<!-- 5 GALLERY + CONTACT -->
+<section class="page">
+  <div class="bar"></div>
+  <div class="tag">Our Work</div>
+  <h2 class="title" style="font-size:26pt">Parts &amp; Products</h2>
+  <div class="gal">
+    <figure class="t"><img src="../website/img/shafts.jpg"><figcaption>Stepped Precision Shafts</figcaption></figure>
+    <figure class="w"><img src="../website/img/worm-gearbox.jpg"><figcaption>Worm Gear &amp; Gearbox</figcaption></figure>
+    <figure><img src="../website/img/brass.jpg"><figcaption>Brass &amp; Bronze Bushes</figcaption></figure>
+    <figure><img src="../website/img/gear-shaft.jpg"><figcaption>Gear Shaft</figcaption></figure>
+  </div>
+  <div class="cta"><h2>Need parts made to your drawing?</h2><b>82485 94227</b></div>
+  <div class="info">
+    <div><small>Address</small><p>No.607/2B2, No.18, VRN Complex, Bye pass road, Ma.Po.C Nagar, Gummidipoondi – 601201, Tamil Nadu</p></div>
+    <div><small>Phone</small><p>82485 94227 · 95976 71326</p><small style="margin-top:3mm">Email</small><p>ommurugaeps057@gmail.com</p></div>
+    <div><small>GSTIN</small><p>33DXFPA2527B1Z9</p></div>
+    <div><small>Registration</small><p>Udyam · Micro Enterprise (MSME)</p></div>
+  </div>
+  <p class="credit">Photos: own work; lathe by Andrew Magill (CC BY 2.0); boring by David English (CC BY-SA 4.0); worm gearbox, bar stock via Wikimedia Commons.</p>
+  <div class="foot"><span><b>Om Muruga Enterprises</b> · Precision lathe job works &amp; metal supply</span><span>Page 5</span></div>
+</section>
+</body></html>
