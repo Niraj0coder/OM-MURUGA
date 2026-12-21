@@ -41,7 +41,7 @@ addEventListener('scroll', () => {
 });
 
 // Apps Script Web App (see /apps-script/Code.gs): saves to the Google Sheet and emails the enquiry
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4AfrRjux5xwdt11HG__79FNuodorpRPo4JG5lQDsPsTuRyjDbyGUtnXGQDm0rd7rr0A/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxq1YxioY1q4Lqni97nFxXvTafmHu1LxuanaAyQnT8UzDqwGNd0yp1PHtuVXTrkzrSB/exec';
 
 const MSG = {
   en: { sending: 'Sending…', ok: '✓ Thank you! Your enquiry has been sent. We will contact you soon.', fail: 'Could not send. Please call us or try again.' },
