@@ -110,8 +110,6 @@ const TA = {
   "Bronze · Gun Metal": "பிரான்ஸ் · கன் மெட்டல்", "Brass · Copper · Cast Iron": "பித்தளை · தாமிரம் · வார்ப்பிரும்பு",
   "Gummidipoondi – 601201": "கும்மிடிப்பூண்டி – 601201",
   "© 2026 Om Muruga Enterprises. All rights reserved.": "© 2026 ஓம் முருகா எண்டர்பிரைசஸ். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
-  "Photos: own work; lathe by Andrew Magill (CC BY 2.0); boring by David English (CC BY-SA 4.0); worm gearbox, bar stock via Wikimedia Commons":
-    "படங்கள்: சொந்த படங்கள்; லேத் – Andrew Magill (CC BY 2.0); போரிங் – David English (CC BY-SA 4.0); வார்ம் கியர்பாக்ஸ், பார் ஸ்டாக் – Wikimedia Commons",
 };
 const TA_PH = {
   "Your name": "உங்கள் பெயர்", "Phone number": "தொலைபேசி எண்",
