@@ -40,10 +40,17 @@ addEventListener('scroll', () => {
   nav.querySelectorAll('a').forEach(a => a.classList.toggle('active', cur && a.getAttribute('href') === '#' + cur.id));
 });
 
-// enquiry form -> WhatsApp
+// Paste the Apps Script Web App URL (ends in /exec) here
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4AfrRjux5xwdt11HG__79FNuodorpRPo4JG5lQDsPsTuRyjDbyGUtnXGQDm0rd7rr0A/exec';
+
+// enquiry form -> Google Sheet + WhatsApp
 document.getElementById('enquiry').addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
+  // save to Google Sheet via Apps Script (see /apps-script/Code.gs)
+  if (APPS_SCRIPT_URL) {
+    fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(f) }).catch(() => {});
+  }
   const msg = `Hello Om Muruga Enterprises,%0A%0AName: ${f.get('name')}%0APhone: ${f.get('phone')}%0AMaterial: ${f.get('material')}%0ARequirement: ${f.get('message')}`;
   open('https://wa.me/918248594227?text=' + msg, '_blank');
 });
