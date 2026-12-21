@@ -102,7 +102,6 @@ const TA = {
   "No.607/2B2, No.18, VRN Complex, Bye pass road, Ma.Po.C Nagar, Gummidipoondi – 601201, Tamil Nadu":
     "No.607/2B2, No.18, VRN காம்ப்ளக்ஸ், பைபாஸ் ரோடு, மா.பொ.சி நகர், கும்மிடிப்பூண்டி – 601201, தமிழ்நாடு",
   "Mild Steel (MS)": "மைல்டு ஸ்டீல் (MS)", "Lathe job work": "லேத் ஜாப் வேலை",
-  "Send via WhatsApp": "வாட்ஸ்அப் மூலம் அனுப்புங்கள்",
 
   // footer
   "All types of steel raw material, phosphor bronze bush, gun metal, copper and cast iron. Precision lathe job works.":

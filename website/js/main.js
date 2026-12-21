@@ -40,17 +40,24 @@ addEventListener('scroll', () => {
   nav.querySelectorAll('a').forEach(a => a.classList.toggle('active', cur && a.getAttribute('href') === '#' + cur.id));
 });
 
-// Paste the Apps Script Web App URL (ends in /exec) here
+// Apps Script Web App (see /apps-script/Code.gs): saves to the Google Sheet and emails the enquiry
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4AfrRjux5xwdt11HG__79FNuodorpRPo4JG5lQDsPsTuRyjDbyGUtnXGQDm0rd7rr0A/exec';
 
-// enquiry form -> Google Sheet + WhatsApp
-document.getElementById('enquiry').addEventListener('submit', e => {
+const MSG = {
+  en: { sending: 'Sending…', ok: '✓ Thank you! Your enquiry has been sent. We will contact you soon.', fail: 'Could not send. Please call us or try again.' },
+  ta: { sending: 'அனுப்பப்படுகிறது…', ok: '✓ நன்றி! உங்கள் விசாரணை அனுப்பப்பட்டது. விரைவில் தொடர்பு கொள்கிறோம்.', fail: 'அனுப்ப முடியவில்லை. தயவுசெய்து அழைக்கவும் அல்லது மீண்டும் முயற்சிக்கவும்.' }
+};
+
+document.getElementById('enquiry').addEventListener('submit', async e => {
   e.preventDefault();
-  const f = new FormData(e.target);
-  // save to Google Sheet via Apps Script (see /apps-script/Code.gs)
-  if (APPS_SCRIPT_URL) {
-    fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(f) }).catch(() => {});
+  const form = e.target, btn = form.querySelector('button[type=submit]'), st = document.getElementById('enq-status');
+  const m = MSG[document.documentElement.lang === 'ta' ? 'ta' : 'en'];
+  btn.disabled = true; st.style.color = ''; st.textContent = m.sending;
+  try {
+    await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) });
+    st.style.color = '#6fcf6f'; st.textContent = m.ok; form.reset();
+  } catch (err) {
+    st.style.color = '#ff6b6b'; st.textContent = m.fail;
   }
-  const msg = `Hello Om Muruga Enterprises,%0A%0AName: ${f.get('name')}%0APhone: ${f.get('phone')}%0AMaterial: ${f.get('material')}%0ARequirement: ${f.get('message')}`;
-  open('https://wa.me/918248594227?text=' + msg, '_blank');
+  btn.disabled = false;
 });
