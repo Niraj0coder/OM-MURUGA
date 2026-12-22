@@ -103,6 +103,16 @@ const TA = {
     "No.607/2B2, No.18, VRN காம்ப்ளக்ஸ், பைபாஸ் ரோடு, மா.பொ.சி நகர், கும்மிடிப்பூண்டி – 601201, தமிழ்நாடு",
   "Mild Steel (MS)": "மைல்டு ஸ்டீல் (MS)", "Lathe job work": "லேத் ஜாப் வேலை",
 
+  "Meet the Founder": "நிறுவனரை சந்தியுங்கள்", "Founder & Proprietor": "நிறுவனர் & உரிமையாளர்",
+  "Ajith founded Om Muruga Enterprises to give local industries a dependable source for engineering raw materials and precision lathe work.":
+    "உள்ளூர் தொழிற்சாலைகளுக்கு பொறியியல் மூலப்பொருட்களுக்கும் துல்லியமான லேத் வேலைகளுக்கும் நம்பகமான இடமாக இருக்க வேண்டும் என்ற நோக்கத்துடன் அஜித் ஓம் முருகா எண்டர்பிரைசஸை தொடங்கினார்.",
+  "His focus is simple: the right material, machined accurately to your drawing and delivered on time.":
+    "அவரது நோக்கம் எளிமையானது: சரியான மூலப்பொருள், உங்கள் வரைபடப்படி துல்லியமாக இயந்திர வேலை, சரியான நேரத்தில் டெலிவரி.",
+  "Call Ajith: 95976 71326": "அஜித்தை அழைக்க: 95976 71326",
+  "Trusted By": "நம்பும் நிறுவனங்கள்", "Our Valued Customers": "எங்கள் மதிப்புமிக்க வாடிக்கையாளர்கள்",
+  "Industries and workshops that rely on Om Muruga Enterprises for materials and job work.":
+    "மூலப்பொருட்கள் மற்றும் ஜாப் வேலைகளுக்கு ஓம் முருகா எண்டர்பிரைசஸை நம்பியிருக்கும் தொழிற்சாலைகள் மற்றும் பட்டறைகள்.",
+  "Our Shop, Bye Pass Road": "எங்கள் கடை, பைபாஸ் ரோடு", "Precision Gear": "துல்லிய கியர்", "Cast Iron Bush": "வார்ப்பிரும்பு புஷ்",
   // footer
   "All types of steel raw material, phosphor bronze bush, gun metal, copper and cast iron. Precision lathe job works.":
     "அனைத்து வகை ஸ்டீல் மூலப்பொருட்கள், பாஸ்பர் பிரான்ஸ் புஷ், கன் மெட்டல், தாமிரம் மற்றும் வார்ப்பிரும்பு. துல்லிய லேத் ஜாப் வேலைகள்.",

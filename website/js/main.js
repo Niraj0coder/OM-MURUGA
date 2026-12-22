@@ -61,3 +61,10 @@ document.getElementById('enquiry').addEventListener('submit', async e => {
   }
   btn.disabled = false;
 });
+
+// customers: duplicate the cards so the strip scrolls forever without a gap
+(function () {
+  const t = document.querySelector('.cust');
+  if (!t) return;
+  [...t.children].forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); t.appendChild(k); });
+})();
