@@ -13,6 +13,7 @@ const HEADERS = ['Received', 'Name', 'Phone', 'Material', 'Requirement', 'Status
 function doPost(e) {
   try {
     const p = e.parameter;
+    if (p.action) return api_(p);   // dashboard calls from ommuruga.net/admin
     const sheet = getSheet_();
     sheet.appendRow([new Date(), p.name || '', "'" + (p.phone || ''), p.material || '', p.message || '', 'New']);
     if (NOTIFY_EMAIL) {
@@ -32,6 +33,21 @@ function doGet(e) {
       .addMetaTag('viewport', 'width=device-width, initial-scale=1');
   }
   return json_({ ok: true, service: 'enquiry' });
+}
+
+// ---------- JSON API used by the dashboard page on ommuruga.net/admin ----------
+function api_(p) {
+  try {
+    switch (p.action) {
+      case 'login':  return json_({ ok: true, token: login(p.email || '', p.password || '') });
+      case 'list':   return json_({ ok: true, rows: getEnquiries(p.token) });
+      case 'status': setStatus(p.token, Number(p.row), p.status); return json_({ ok: true });
+      case 'logout': logout(p.token); return json_({ ok: true });
+      default:       return json_({ ok: false, error: 'Unknown action' });
+    }
+  } catch (err) {
+    return json_({ ok: false, error: String(err.message || err).replace(/^Error: /, '') });
+  }
 }
 
 // ---------- Login / session ----------

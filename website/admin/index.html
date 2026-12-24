@@ -4,12 +4,185 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Om Muruga | Admin</title>
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbxq1YxioY1q4Lqni97nFxXvTafmHu1LxuanaAyQnT8UzDqwGNd0yp1PHtuVXTrkzrSB/exec?page=dashboard">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111315;color:#e9eaec;font-family:system-ui,sans-serif;text-align:center}a{color:#f2a516}</style>
+<title>Om Muruga | Enquiry Dashboard</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111315;--bg2:#181b1e;--card:#1f2327;--line:#2c3136;--amber:#f2a516;--text:#e9eaec;--muted:#9aa0a6;--blue:#4aa3ff;--green:#4cc38a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+h1,h2{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#fff}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--amber);color:#111;border:0;border-radius:6px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #444}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.95rem}
+input:focus,select:focus{outline:2px solid var(--amber);outline-offset:-1px}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login form{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:10px;padding:34px;width:100%;max-width:380px;display:grid;gap:14px;text-align:center}
+#login img{height:70px;margin:0 auto}
+#login h2{font-size:1.7rem}#login p{color:var(--muted);margin-top:-8px}
+#lerr{color:#ff6b6b;min-height:1.3em;font-size:.92rem}
+
+/* app */
+#app{display:none}
+header{position:sticky;top:0;z-index:5;background:rgba(17,19,21,.95);backdrop-filter:blur(8px);border-bottom:3px solid var(--amber);padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:1.5rem;flex:1;min-width:200px}
+header .brand{display:flex;align-items:center;gap:12px;flex:1}header .brand img{height:42px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:22px 24px 10px;max-width:1200px;margin:auto}
+.stat{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:14px 18px}
+.stat b{font-family:'Barlow Condensed';font-size:2.2rem;display:block;line-height:1.1}
+.stat span{color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem}
+.stat.c{border-left-color:var(--blue)}.stat.x{border-left-color:#666}.stat.n b{color:var(--amber)}
+.bar{max-width:1200px;margin:auto;padding:12px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar input{flex:1;min-width:200px}
+#note{color:var(--muted);font-size:.85rem;margin-left:auto}
+#list{max-width:1200px;margin:auto;padding:4px 24px 50px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:8px;padding:18px 20px}
+.card.Contacted{border-left-color:var(--blue)}.card.Closed{border-left-color:#555;opacity:.72}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.name{font-size:1.15rem;font-weight:600}
+.tag{display:inline-block;background:#2a313b;border-radius:20px;padding:2px 12px;font-size:.8rem;margin-left:8px;color:var(--amber);font-weight:600}
+.time{color:var(--muted);font-size:.85rem}
+.phone{margin:6px 0 2px;color:var(--muted)}.phone a{color:var(--amber);font-weight:600;text-decoration:none}
+.msg{white-space:pre-wrap;margin:10px 0 14px;line-height:1.5;word-break:break-word}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row a.wa{background:#25d366;color:#fff;text-decoration:none;border-radius:6px;padding:8px 14px;font-weight:600;font-size:.9rem}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}header{padding:12px 16px}.bar,#list,.stats{padding-left:16px;padding-right:16px}#note{margin-left:0;width:100%}}
+</style>
 </head>
 <body>
-<p>Opening dashboard…<br><a href="https://script.google.com/macros/s/AKfycbxq1YxioY1q4Lqni97nFxXvTafmHu1LxuanaAyQnT8UzDqwGNd0yp1PHtuVXTrkzrSB/exec?page=dashboard">Click here if it does not open</a></p>
-<script>location.replace('https://script.google.com/macros/s/AKfycbxq1YxioY1q4Lqni97nFxXvTafmHu1LxuanaAyQnT8UzDqwGNd0yp1PHtuVXTrkzrSB/exec?page=dashboard');</script>
+
+<div id="login">
+  <form id="lf" autocomplete="on">
+    <img src="../img/favicon.png" alt="Om Muruga Enterprises">
+    <h2>Enquiry Dashboard</h2>
+    <p>Om Muruga Enterprises</p>
+    <input id="em" type="email" placeholder="Email" required autocomplete="username">
+    <input id="pw" type="password" placeholder="Password" required autocomplete="current-password">
+    <button class="btn" id="lb" type="submit">Login</button>
+    <div id="lerr" role="alert"></div>
+  </form>
+</div>
+
+<div id="app">
+  <header>
+    <div class="brand"><img src="../img/favicon.png" alt=""><h1>Enquiries</h1></div>
+    <button class="btn ghost" id="rf">⟳ Refresh</button>
+    <button class="btn ghost" id="csv">⬇ Download Excel (CSV)</button>
+    <button class="btn ghost" id="lo">Logout</button>
+  </header>
+  <div class="stats">
+    <div class="stat"><b id="sT">0</b><span>Total</span></div>
+    <div class="stat n"><b id="sN">0</b><span>New</span></div>
+    <div class="stat c"><b id="sC">0</b><span>Contacted</span></div>
+    <div class="stat x"><b id="sX">0</b><span>Closed</span></div>
+  </div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search name, phone, material, message">
+    <select id="f"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Closed</option></select>
+    <span id="note"></span>
+  </div>
+  <div id="list"></div>
+</div>
+
+<script>
+// Apps Script Web App that stores enquiries in your Google Sheet
+const API = 'https://script.google.com/macros/s/AKfycbxq1YxioY1q4Lqni97nFxXvTafmHu1LxuanaAyQnT8UzDqwGNd0yp1PHtuVXTrkzrSB/exec';
+const $ = id => document.getElementById(id);
+let TOKEN = '', DATA = [], timer;
+try { TOKEN = sessionStorage.getItem('omt') || ''; } catch (e) {}
+
+async function call(action, params) {
+  const body = new URLSearchParams({ action, ...params });
+  const r = await fetch(API, { method: 'POST', body });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Request failed');
+  return j;
+}
+function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+function showApp(on) {
+  $('login').style.display = on ? 'none' : 'grid';
+  $('app').style.display = on ? 'block' : 'none';
+  clearInterval(timer);
+  if (on) timer = setInterval(() => load(true), 60000);
+}
+function logout(msg) {
+  if (TOKEN) call('logout', { token: TOKEN }).catch(() => {});
+  TOKEN = ''; DATA = []; try { sessionStorage.removeItem('omt'); } catch (e) {}
+  showApp(false); $('lerr').textContent = msg || '';
+}
+
+$('lf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = $('lb'); b.disabled = true; $('lerr').textContent = '';
+  try {
+    const j = await call('login', { email: $('em').value, password: $('pw').value });
+    TOKEN = j.token; try { sessionStorage.setItem('omt', TOKEN); } catch (e) {}
+    $('pw').value = ''; showApp(true); load();
+  } catch (err) { $('lerr').textContent = err.message; }
+  b.disabled = false;
+});
+
+async function load(quiet) {
+  if (!quiet) { $('list').replaceChildren(el('div', 'empty', 'Loading…')); }
+  try {
+    const j = await call('list', { token: TOKEN });
+    DATA = j.rows; render();
+    $('note').textContent = 'Updated ' + new Date().toLocaleTimeString();
+  } catch (err) { logout(err.message); }
+}
+
+function render() {
+  const q = $('q').value.toLowerCase(), f = $('f').value;
+  const c = { New: 0, Contacted: 0, Closed: 0 };
+  DATA.forEach(r => { c[r.status] = (c[r.status] || 0) + 1; });
+  $('sT').textContent = DATA.length; $('sN').textContent = c.New || 0; $('sC').textContent = c.Contacted || 0; $('sX').textContent = c.Closed || 0;
+  const rows = DATA.filter(r => (!f || r.status === f) && (!q || [r.name, r.phone, r.material, r.message].join(' ').toLowerCase().includes(q)));
+  const L = $('list'); L.replaceChildren();
+  if (!rows.length) { L.appendChild(el('div', 'empty', DATA.length ? 'No enquiries match your search' : 'No enquiries yet')); return; }
+  rows.forEach(r => {
+    const d = el('div', 'card ' + r.status), top = el('div', 'top'), l = el('div');
+    l.appendChild(el('span', 'name', r.name)); l.appendChild(el('span', 'tag', r.material));
+    top.appendChild(l); top.appendChild(el('div', 'time', r.received)); d.appendChild(top);
+    const p = el('div', 'phone'); p.appendChild(document.createTextNode('📞 '));
+    const a = el('a', null, r.phone); a.href = 'tel:' + r.phone.replace(/[^+\d]/g, ''); p.appendChild(a); d.appendChild(p);
+    d.appendChild(el('div', 'msg', r.message));
+    const row = el('div', 'row');
+    const s = el('select'); ['New', 'Contacted', 'Closed'].forEach(o => { const op = el('option', null, o); if (o === r.status) op.selected = true; s.appendChild(op); });
+    s.addEventListener('change', async () => {
+      const v = s.value; s.disabled = true;
+      try { await call('status', { token: TOKEN, row: r.row, status: v }); r.status = v; render(); }
+      catch (err) { alert(err.message); s.value = r.status; s.disabled = false; }
+    });
+    row.appendChild(s);
+    const num = r.phone.replace(/\D/g, '').slice(-10);
+    if (num.length === 10) {
+      const w = el('a', 'wa', 'WhatsApp'); w.target = '_blank'; w.rel = 'noopener';
+      w.href = 'https://wa.me/91' + num + '?text=' + encodeURIComponent('Hello ' + r.name + ', thank you for your enquiry to Om Muruga Enterprises.');
+      row.appendChild(w);
+    }
+    d.appendChild(row); L.appendChild(d);
+  });
+}
+
+$('q').addEventListener('input', render); $('f').addEventListener('change', render);
+$('rf').addEventListener('click', () => load());
+$('lo').addEventListener('click', () => logout());
+$('csv').addEventListener('click', () => {
+  const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [['Received', 'Name', 'Phone', 'Material', 'Requirement', 'Status'].map(esc).join(',')]
+    .concat(DATA.map(r => [r.received, r.name, '\t' + r.phone, r.material, r.message, r.status].map(esc).join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'om-muruga-enquiries.csv'; a.click(); URL.revokeObjectURL(a.href);
+});
+
+if (TOKEN) { showApp(true); load(); }
+</script>
 </body>
 </html>
