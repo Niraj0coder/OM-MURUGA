@@ -289,3 +289,16 @@ html,body{overflow-x:hidden}
 .divider i{color:var(--amber);font-style:normal;font-size:.8rem}
 .divider i.big{font-size:1.4rem}
 @media(max-width:900px){.founder .grid{grid-template-columns:1fr;gap:34px}}
+
+/* SEO: areas + faq */
+.seo{background:var(--bg2)}
+.areas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.areas span{border:1px solid var(--line);background:var(--card);padding:7px 16px;border-radius:30px;font-weight:500;font-size:.95rem}
+.areas span::before{content:"\1F4CD";margin-right:6px;font-size:.85rem}
+.faq{display:grid;gap:12px;max-width:900px}
+.faq-i{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:var(--r)}
+.faq-i summary{cursor:pointer;list-style:none;padding:16px 20px;font-family:'Barlow Condensed';font-size:1.25rem;font-weight:600;text-transform:uppercase;color:#fff;display:flex;justify-content:space-between;gap:14px}
+.faq-i summary::-webkit-details-marker{display:none}
+.faq-i summary::after{content:"+";color:var(--amber);font-size:1.5rem;line-height:1}
+.faq-i[open] summary::after{content:"\2212"}
+.faq-i p{padding:0 20px 18px;color:var(--muted)}
